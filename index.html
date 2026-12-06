@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wave Wellness — Future Members Tour, Wed Dec 9</title>
-<meta name="description" content="Join our future members tour on Wednesday, December 9. Arrive by 4:45 PM for a 5:00 PM start. Wave Wellness, 805 Pine Grove Dr, Wilmington, NC.">
+<title>Wave Wellness — Future Members Tour, Wed Dec 9 or Sat Dec 12</title>
+<meta name="description" content="Join our future members tour: Wednesday, December 9 (arrive by 4:45 PM for a 5:00 PM start) or Saturday, December 12, 10:00 AM to 4:00 PM. Wave Wellness, 805 Pine Grove Dr, Wilmington, NC.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,8 +23,22 @@ h1{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-
 .event{width:100%;box-sizing:border-box;margin-top:32px;padding:24px 20px;border:1px solid rgba(246,239,230,.3);border-radius:12px;background:rgba(18,14,11,.55);display:flex;flex-direction:column;gap:10px}
 .event .date{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(26px,6vw,32px);line-height:1.1;color:#F6EFE6}
 .event .time{margin:0;font-size:15px;line-height:1.6;color:#F6EFE6}
-.event .time strong{font-weight:600;color:#E6D3B3}
+.event .time strong{font-weight:600;color:#E6D3B3;white-space:nowrap}
 .event .where{margin:0;font-size:14px;color:#E3D8CA}
+.event .opts{display:flex;flex-direction:column;gap:14px}
+.event .opt{display:flex;flex-direction:column;gap:4px}
+.event .or{margin:0;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#C9A15A}
+.event .where{padding-top:10px;border-top:1px solid rgba(246,239,230,.2)}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{padding:0;margin-bottom:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#E3D8CA}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{position:relative;display:flex;align-items:flex-start;gap:12px;margin:0;padding:14px 16px;border:1px solid rgba(246,239,230,.4);border-radius:8px;background:rgba(18,14,11,.5);cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;line-height:1.45;color:#F6EFE6}
+.choice input{margin:3px 0 0;width:18px;height:18px;accent-color:#C9A15A;flex:none}
+.choice strong{font-weight:600}
+.choice span span{display:block;font-size:13px;color:#E3D8CA}
+.choice:has(input:checked){border-color:#C9A15A;background:rgba(201,161,90,.14)}
+.choice:has(input:focus-visible){outline:2px solid #F2E6D6;outline-offset:1px}
+.choices.field-err .choice{border-color:#F2A48F}
 #lead-form{width:100%;box-sizing:border-box;margin-top:clamp(40px,8vw,64px);text-align:left;scroll-margin-top:24px}
 h2{margin:0;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(32px,8vw,40px);line-height:1.05;color:#F6EFE6}
 .intro{margin:12px auto 0;max-width:460px;text-align:center;font-size:15px;line-height:1.6;color:#E3D8CA}
@@ -67,8 +81,17 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
 <h1>Come see Wave Wellness <em>in person</em></h1>
 <div class="rule" aria-hidden="true"></div>
 <div class="event">
+<div class="opts">
+<div class="opt">
 <p class="date">Wednesday, December 9</p>
 <p class="time">Please arrive by <strong>4:45 PM</strong> for a <strong>5:00 PM</strong> start.</p>
+</div>
+<p class="or">or</p>
+<div class="opt">
+<p class="date">Saturday, December 12</p>
+<p class="time">Come by anytime from <strong>10:00 AM</strong> to <strong>4:00 PM</strong>.</p>
+</div>
+</div>
 <p class="where"><a href="https://maps.google.com/?q=805+Pine+Grove+Dr,+Wilmington,+NC+28403">805 Pine Grove Dr, Wilmington, NC 28403</a></p>
 </div>
 
@@ -77,6 +100,14 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
 <h2>Reserve your spot.</h2>
 <p class="intro">Share a few details so we know to expect you on the tour.</p>
 <form id="inquiry" novalidate>
+<fieldset>
+<legend>Choose your tour</legend>
+<div class="choices" id="tour-choices">
+<label class="choice"><input type="radio" name="tour" value="wed"><span><strong>Wednesday, December 9</strong><span>Arrive by 4:45 PM for a 5:00 PM start</span></span></label>
+<label class="choice"><input type="radio" name="tour" value="sat"><span><strong>Saturday, December 12</strong><span>Anytime from 10:00 AM to 4:00 PM</span></span></label>
+</div>
+<p class="err" id="err-tour"></p>
+</fieldset>
 <div>
 <label for="lf-name">Full name</label>
 <input id="lf-name" name="name" class="field" type="text" autocomplete="name">
@@ -100,7 +131,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
 <div id="done-view" class="done" role="status" hidden>
 <div class="check" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B231D" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <h2>You’re on the list.</h2>
-<p>Thank you, <span id="first-name">friend</span>. We’ll see you Wednesday, December 9. Please arrive by 4:45 PM for a 5:00 PM start.</p>
+<p>Thank you, <span id="first-name">friend</span>. We’ll see you <span id="done-when">soon</span>.</p>
 <button type="button" class="textlink" id="reset-btn">Reserve another spot</button>
 </div>
 </div>
@@ -148,24 +179,39 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
     fields[k].addEventListener('input', function () { setErr(k, ''); });
   });
 
+  var TOURS = {
+    wed: { label: 'Wed Dec 9, 5:00 PM', when: 'Wednesday, December 9. Please arrive by 4:45 PM for a 5:00 PM start' },
+    sat: { label: 'Sat Dec 12, 10 AM–4 PM', when: 'Saturday, December 12, anytime from 10:00 AM to 4:00 PM' }
+  };
+  var choiceBox = document.getElementById('tour-choices');
+  function setTourErr(msg) {
+    document.getElementById('err-tour').textContent = msg || '';
+    choiceBox.classList.toggle('field-err', !!msg);
+  }
+  choiceBox.addEventListener('change', function () { setTourErr(''); });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     sendErr.textContent = '';
     var name = fields.name.value.trim();
     var email = fields.email.value.trim();
     var phone = fields.phone.value.trim();
+    var picked = form.querySelector('input[name="tour"]:checked');
+    var tour = picked ? TOURS[picked.value] : null;
     var ok = true;
+    if (!tour) { setTourErr('Please choose a tour date.'); ok = false; }
     if (!name) { setErr('name', 'Please add your name.'); ok = false; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('email', 'Please enter a valid email address.'); ok = false; }
     if (phone.replace(/\D/g, '').length < 10) { setErr('phone', 'Please enter a 10-digit phone number.'); ok = false; }
     if (!ok) return;
 
     var data = Object.assign({
-      _subject: 'Tour RSVP (Wed Dec 9, 5:00 PM): ' + name,
+      _subject: 'Tour RSVP (' + tour.label + '): ' + name,
+      tour: tour.label,
       name: name,
       email: email,
       phone: phone,
-      source: 'Future members tour — Wed Dec 9, 5:00 PM',
+      source: 'Future members tour — ' + tour.label,
       page: window.location.href
     }, tracking);
 
@@ -177,6 +223,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
     }).then(function (res) {
       if (!res.ok) throw new Error('send failed');
       document.getElementById('first-name').textContent = name.split(/\s+/)[0] || 'friend';
+      document.getElementById('done-when').textContent = tour.when;
       document.getElementById('form-view').hidden = true;
       document.getElementById('done-view').hidden = false;
       if (window.fbq) window.fbq('track', 'Lead');
@@ -188,6 +235,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
   document.getElementById('reset-btn').addEventListener('click', function () {
     form.reset();
     Object.keys(fields).forEach(function (k) { setErr(k, ''); });
+    setTourErr('');
     document.getElementById('done-view').hidden = true;
     document.getElementById('form-view').hidden = false;
   });
