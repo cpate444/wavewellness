@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wave Wellness — Future Members Tour, Wed Dec 9 or Sat Dec 12</title>
-<meta name="description" content="Join our future members tour: Wednesday, December 9 (arrive by 4:45 PM for a 5:00 PM start) or Saturday, December 12, 10:00 AM to 4:00 PM. Wave Wellness, 805 Pine Grove Dr, Wilmington, NC.">
+<title>Wave Wellness — Future Members Tour, Sat Dec 12</title>
+<meta name="description" content="Join our future members tour: Saturday, December 12, anytime from 10:00 AM to 4:00 PM. Wave Wellness, 805 Pine Grove Dr, Wilmington, NC.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -83,11 +83,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
 <div class="event">
 <div class="opts">
 <div class="opt">
-<p class="date">Wednesday, December 9</p>
-<p class="time">Please arrive by <strong>4:45 PM</strong> for a <strong>5:00 PM</strong> start.</p>
-</div>
-<p class="or">or</p>
-<div class="opt">
 <p class="date">Saturday, December 12</p>
 <p class="time">Come by anytime from <strong>10:00 AM</strong> to <strong>4:00 PM</strong>.</p>
 </div>
@@ -100,14 +95,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
 <h2>Reserve your spot.</h2>
 <p class="intro">Share a few details so we know to expect you on the tour.</p>
 <form id="inquiry" novalidate>
-<fieldset>
-<legend>Choose your tour</legend>
-<div class="choices" id="tour-choices">
-<label class="choice"><input type="radio" name="tour" value="wed"><span><strong>Wednesday, December 9</strong><span>Arrive by 4:45 PM for a 5:00 PM start</span></span></label>
-<label class="choice"><input type="radio" name="tour" value="sat"><span><strong>Saturday, December 12</strong><span>Anytime from 10:00 AM to 4:00 PM</span></span></label>
-</div>
-<p class="err" id="err-tour"></p>
-</fieldset>
 <div>
 <label for="lf-name">Full name</label>
 <input id="lf-name" name="name" class="field" type="text" autocomplete="name">
@@ -180,15 +167,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
   });
 
   var TOURS = {
-    wed: { label: 'Wed Dec 9, 5:00 PM', when: 'Wednesday, December 9. Please arrive by 4:45 PM for a 5:00 PM start' },
     sat: { label: 'Sat Dec 12, 10 AM–4 PM', when: 'Saturday, December 12, anytime from 10:00 AM to 4:00 PM' }
   };
-  var choiceBox = document.getElementById('tour-choices');
-  function setTourErr(msg) {
-    document.getElementById('err-tour').textContent = msg || '';
-    choiceBox.classList.toggle('field-err', !!msg);
-  }
-  choiceBox.addEventListener('change', function () { setTourErr(''); });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -196,10 +176,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
     var name = fields.name.value.trim();
     var email = fields.email.value.trim();
     var phone = fields.phone.value.trim();
-    var picked = form.querySelector('input[name="tour"]:checked');
-    var tour = picked ? TOURS[picked.value] : null;
+    var tour = TOURS.sat;
     var ok = true;
-    if (!tour) { setTourErr('Please choose a tour date.'); ok = false; }
     if (!name) { setErr('name', 'Please add your name.'); ok = false; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('email', 'Please enter a valid email address.'); ok = false; }
     if (phone.replace(/\D/g, '').length < 10) { setErr('phone', 'Please enter a 10-digit phone number.'); ok = false; }
@@ -235,7 +213,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #C9A15A;outline-offset:3p
   document.getElementById('reset-btn').addEventListener('click', function () {
     form.reset();
     Object.keys(fields).forEach(function (k) { setErr(k, ''); });
-    setTourErr('');
     document.getElementById('done-view').hidden = true;
     document.getElementById('form-view').hidden = false;
   });
